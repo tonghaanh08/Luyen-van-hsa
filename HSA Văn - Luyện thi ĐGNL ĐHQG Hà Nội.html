@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HSA Văn - Luyện thi ĐGNL ĐHQG Hà Nội</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f4ff',
+              100: '#e0e9ff',
+              500: '#3b5bdb',
+              600: '#2b4acb',
+              700: '#1e3a8a',
+              800: '#172554',
+              900: '#0f172a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tab-active {
+      background-color: #eef2ff;
+      color: #1e3a8a;
+      font-weight: 700;
+      border-bottom: 3px solid #1e3a8a;
+    }
+    @media (min-width: 768px) {
+      .tab-active {
+        border-bottom: none;
+        border-left: 4px solid #1e3a8a;
+      }
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .passage-box {
+      border-left: 4px solid #3b5bdb;
+      background: #f8fafc;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+  <!-- Mobile Top Header -->
+  <header class="md:hidden bg-navy-800 text-white px-4 py-3 flex items-center justify-between sticky top-0 z-30 shadow-md">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-amber-300 font-bold text-lg">
+        <i class="fa-solid fa-book-open-reader"></i>
+      </div>
+      <div>
+        <h1 class="font-bold text-sm leading-tight">HSA Văn</h1>
+        <p class="text-[11px] text-blue-200">Luyện thi ĐGNL ĐHQG Hà Nội</p>
+      </div>
+    </div>
+    <button id="mobile-streak-badge" class="bg-amber-500/20 text-amber-300 border border-amber-400/30 px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1">
+      <i class="fa-solid fa-fire"></i> <span id="streak-mobile">1</span> ngày
+    </button>
+  </header>
+
+  <!-- Sidebar Navigation (Desktop) & Bottom Nav (Mobile) -->
+  <aside class="hidden md:flex md:w-64 lg:w-72 bg-white border-r border-slate-200 flex-col h-screen sticky top-0 z-20 shrink-0">
+    <div class="p-6 border-b border-slate-100">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-navy-700 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-200">
+          <i class="fa-solid fa-feather-pointed text-xl"></i>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-navy-900 text-lg leading-tight tracking-tight">HSA Văn</h1>
+          <p class="text-xs text-slate-500 font-medium">Luyện thi ĐGNL ĐHQG Hà Nội</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
+      <button onclick="switchTab('overview')" data-tab="overview" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 transition text-sm font-medium text-left">
+        <i class="fa-solid fa-chart-pie w-5 text-center text-base"></i> Tổng quan
+      </button>
+      <button onclick="switchTab('theory')" data-tab="theory" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 transition text-sm font-medium text-left">
+        <i class="fa-solid fa-book w-5 text-center text-base"></i> Lý thuyết trọng tâm
+      </button>
+      <button onclick="switchTab('practice')" data-tab="practice" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 transition text-sm font-medium text-left">
+        <i class="fa-solid fa-bullseye w-5 text-center text-base"></i> Luyện từng dạng
+      </button>
+      <button onclick="switchTab('mistakes')" data-tab="mistakes" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 transition text-sm font-medium text-left">
+        <span class="flex items-center gap-3"><i class="fa-solid fa-triangle-exclamation w-5 text-center text-base"></i> Chữa lỗi sai</span>
+        <span id="sidebar-mistake-count" class="bg-rose-100 text-rose-700 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+      </button>
+      <button onclick="switchTab('exam')" data-tab="exam" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 transition text-sm font-medium text-left">
+        <i class="fa-solid fa-clock w-5 text-center text-base"></i> Thi thử HSA
+      </button>
+    </nav>
+
+    <div class="p-4 border-t border-slate-100">
+      <div class="bg-navy-50 rounded-2xl p-4 border border-indigo-100">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs font-semibold text-navy-700">Chuỗi ngày học</span>
+          <span class="text-amber-500 font-bold text-sm flex items-center gap-1"><i class="fa-solid fa-fire"></i> <span id="streak-desktop">1</span> ngày</span>
+        </div>
+        <p class="text-[11px] text-slate-500 leading-relaxed">Học đều mỗi ngày giúp giữ vững phản xạ ngôn ngữ và đọc hiểu.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Bottom Navigation for Mobile -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 flex justify-around items-center px-1 py-1.5 z-30 shadow-lg">
+    <button onclick="switchTab('overview')" data-tab="overview" class="nav-btn flex flex-col items-center py-1 px-2 rounded-lg text-slate-500 text-[10px] font-medium">
+      <i class="fa-solid fa-chart-pie text-base mb-0.5"></i> Tổng quan
+    </button>
+    <button onclick="switchTab('theory')" data-tab="theory" class="nav-btn flex flex-col items-center py-1 px-2 rounded-lg text-slate-500 text-[10px] font-medium">
+      <i class="fa-solid fa-book text-base mb-0.5"></i> Lý thuyết
+    </button>
+    <button onclick="switchTab('practice')" data-tab="practice" class="nav-btn flex flex-col items-center py-1 px-2 rounded-lg text-slate-500 text-[10px] font-medium">
+      <i class="fa-solid fa-bullseye text-base mb-0.5"></i> Luyện tập
+    </button>
+    <button onclick="switchTab('mistakes')" data-tab="mistakes" class="nav-btn relative flex flex-col items-center py-1 px-2 rounded-lg text-slate-500 text-[10px] font-medium">
+      <i class="fa-solid fa-triangle-exclamation text-base mb-0.5"></i> Chữa lỗi
+      <span id="mobile-mistake-count" class="absolute -top-0.5 right-1 bg-rose-500 text-white text-[9px] font-bold px-1.5 rounded-full hidden">0</span>
+    </button>
+    <button onclick="switchTab('exam')" data-tab="exam" class="nav-btn flex flex-col items-center py-1 px-2 rounded-lg text-slate-500 text-[10px] font-medium">
+      <i class="fa-solid fa-clock text-base mb-0.5"></i> Thi thử
+    </button>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 min-w-0 p-4 md:p-6 lg:p-8 pb-24 md:pb-8 max-w-6xl mx-auto w-full">
+
+    <!-- ==================== TAB 1: TỔNG QUAN ==================== -->
+    <section id="tab-overview" class="tab-content fade-in space-y-6">
+      <div class="bg-gradient-to-r from-navy-800 via-navy-700 to-indigo-700 rounded-3xl p-6 md:p-8 text-white shadow-xl shadow-navy-900/10 relative overflow-hidden">
+        <div class="relative z-10 max-w-2xl">
+          <span class="inline-block bg-white/15 text-blue-100 text-xs font-semibold px-3 py-1 rounded-full mb-3 border border-white/20">
+            Cấu trúc ĐGNL ĐHQG Hà Nội (50 câu - 60 phút)
+          </span>
+          <h2 class="text-2xl md:text-3xl font-extrabold mb-2 leading-tight">Chinh phục phần Văn học – Ngôn ngữ HSA</h2>
+          <p class="text-blue-100 text-sm md:text-base mb-5 leading-relaxed">
+            Hệ thống hóa kiến thức trọng tâm, luyện tập chuyên sâu 4 dạng câu hỏi chuẩn đề minh họa, tự động lưu lỗi sai và mô phỏng thi thử sát thực tế.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="switchTab('practice')" class="bg-white text-navy-800 hover:bg-blue-50 font-bold text-sm px-5 py-2.5 rounded-xl transition shadow-md flex items-center gap-2">
+              <i class="fa-solid fa-play"></i> Luyện tập ngay
+            </button>
+            <button onclick="switchTab('exam')" class="bg-amber-400 hover:bg-amber-300 text-navy-900 font-bold text-sm px-5 py-2.5 rounded-xl transition shadow-md flex items-center gap-2">
+              <i class="fa-solid fa-stopwatch"></i> Vào thi thử HSA
+            </button>
+          </div>
+        </div>
+        <i class="fa-solid fa-book-open absolute -right-6 -bottom-8 text-[180px] text-white/5 pointer-events-none"></i>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold text-slate-500">Câu đã làm</span>
+            <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-pen-to-square"></i></span>
+          </div>
+          <div class="text-2xl md:text-3xl font-extrabold text-slate-900" id="stat-total-answered">0</div>
+          <p class="text-xs text-slate-400 mt-1">Tích lũy từ luyện tập & thi thử</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold text-slate-500">Tỷ lệ chính xác</span>
+            <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-check-double"></i></span>
+          </div>
+          <div class="text-2xl md:text-3xl font-extrabold text-emerald-600" id="stat-accuracy">0%</div>
+          <p class="text-xs text-slate-400 mt-1">Mục tiêu HSA: ≥ 80%</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold text-slate-500">Đề thi thử</span>
+            <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-file-signature"></i></span>
+          </div>
+          <div class="text-2xl md:text-3xl font-extrabold text-indigo-600" id="stat-exams-done">0</div>
+          <p class="text-xs text-slate-400 mt-1">Số lần nộp bài hoàn chỉnh</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold text-slate-500">Lỗi cần ôn</span>
+            <span class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-triangle-exclamation"></i></span>
+          </div>
+          <div class="text-2xl md:text-3xl font-extrabold text-rose-600" id="stat-mistakes-pending">0</div>
+          <p class="text-xs text-slate-400 mt-1">Chưa được khắc phục</p>
+        </div>
+      </div>
+
+      <!-- Quick Access & Progress by Type -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-slate-900 text-lg mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-layer-group text-navy-600"></i> Phân bổ năng lực theo dạng câu hỏi
+          </h3>
+          <div id="overview-category-bars" class="space-y-4">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-slate-900 text-lg mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-lightbulb text-amber-500"></i> Lộ trình gợi ý
+            </h3>
+            <ul class="space-y-3 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <span>Ôn nhanh <b>Lý thuyết</b> các lỗi dùng từ, ngữ pháp và phong cách ngôn ngữ.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <span><b>Luyện từng dạng</b> 10 câu/lượt để làm quen bẫy đề HSA.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <span>Vào mục <b>Chữa lỗi</b> làm lại toàn bộ câu sai đến khi xanh hết.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                <span>Làm <b>Thi thử 50 câu</b> bấm giờ 60 phút để rèn tốc độ.</span>
+              </li>
+            </ul>
+          </div>
+          <button onclick="resetAllProgress()" class="mt-6 w-full text-xs text-slate-400 hover:text-rose-600 py-2 border border-dashed border-slate-200 hover:border-rose-200 rounded-xl transition">
+            <i class="fa-solid fa-rotate-left mr-1"></i> Đặt lại dữ liệu học tập
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LÝ THUYẾT ==================== -->
+    <section id="tab-theory" class="tab-content hidden fade-in space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Lý thuyết trọng tâm HSA</h2>
+          <p class="text-sm text-slate-500">Tổng hợp súc tích kèm ví dụ và mẹo loại trừ đáp án nhanh</p>
+        </div>
+        <div class="relative w-full md:w-80">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input type="text" id="theory-search" oninput="renderTheory()" placeholder="Tìm kiếm chuyên đề, khái niệm..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-navy-500 shadow-sm">
+        </div>
+      </div>
+
+      <!-- Theory Filter Pills -->
+      <div class="flex flex-wrap gap-2" id="theory-filters">
+        <button onclick="setTheoryFilter('all')" data-filter="all" class="theory-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-navy-700 text-white transition">Tất cả</button>
+        <button onclick="setTheoryFilter('Chính tả & Từ vựng')" data-filter="Chính tả & Từ vựng" class="theory-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">Chính tả & Từ vựng</button>
+        <button onclick="setTheoryFilter('Ngữ pháp & Câu')" data-filter="Ngữ pháp & Câu" class="theory-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">Ngữ pháp & Câu</button>
+        <button onclick="setTheoryFilter('Đọc hiểu văn bản')" data-filter="Đọc hiểu văn bản" class="theory-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">Đọc hiểu văn bản</button>
+        <button onclick="setTheoryFilter('Văn học Việt Nam')" data-filter="Văn học Việt Nam" class="theory-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">Văn học Việt Nam</button>
+      </div>
+
+      <div id="theory-list" class="space-y-3">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: LUYỆN TỪNG DẠNG ==================== -->
+    <section id="tab-practice" class="tab-content hidden fade-in space-y-6">
+      <!-- Setup View -->
+      <div id="practice-setup" class="space-y-6">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Luyện tập từng dạng câu hỏi</h2>
+          <p class="text-sm text-slate-500">Chọn chuyên đề và số lượng câu. Câu làm sai sẽ tự động được lưu vào mục Chữa lỗi.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <button onclick="selectPracticeType('error')" class="practice-type-card text-left bg-white p-5 rounded-2xl border-2 border-slate-200 hover:border-navy-500 transition shadow-sm group" data-ptype="error">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl shrink-0 group-hover:scale-105 transition">
+                <i class="fa-solid fa-spell-check"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">Xác định từ/cụm từ sai</h3>
+                <p class="text-xs text-slate-500 mt-1">Tìm lỗi về ngữ pháp, ngữ nghĩa, logic hoặc phong cách trong câu văn.</p>
+                <span class="inline-block mt-2 text-[11px] font-semibold text-navy-600 bg-navy-50 px-2.5 py-0.5 rounded-full" id="count-error">0 câu</span>
+              </div>
+            </div>
+          </button>
+
+          <button onclick="selectPracticeType('fill')" class="practice-type-card text-left bg-white p-5 rounded-2xl border-2 border-slate-200 hover:border-navy-500 transition shadow-sm group" data-ptype="fill">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0 group-hover:scale-105 transition">
+                <i class="fa-solid fa-i-cursor"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">Điền từ / cụm từ thích hợp</h3>
+                <p class="text-xs text-slate-500 mt-1">Chọn từ Hán Việt, từ ghép/láy, quan hệ từ phù hợp nhất với ngữ cảnh.</p>
+                <span class="inline-block mt-2 text-[11px] font-semibold text-navy-600 bg-navy-50 px-2.5 py-0.5 rounded-full" id="count-fill">0 câu</span>
+              </div>
+            </div>
+          </button>
+
+          <button onclick="selectPracticeType('lit')" class="practice-type-card text-left bg-white p-5 rounded-2xl border-2 border-slate-200 hover:border-navy-500 transition shadow-sm group" data-ptype="lit">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl shrink-0 group-hover:scale-105 transition">
+                <i class="fa-solid fa-feather"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">Tác giả, tác phẩm & Văn học</h3>
+                <p class="text-xs text-slate-500 mt-1">Kiến thức về tác giả, thể loại, giai đoạn, đặc trưng nghệ thuật và nội dung.</p>
+                <span class="inline-block mt-2 text-[11px] font-semibold text-navy-600 bg-navy-50 px-2.5 py-0.5 rounded-full" id="count-lit">0 câu</span>
+              </div>
+            </div>
+          </button>
+
+          <button onclick="selectPracticeType('reading')" class="practice-type-card text-left bg-white p-5 rounded-2xl border-2 border-slate-200 hover:border-navy-500 transition shadow-sm group" data-ptype="reading">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shrink-0 group-hover:scale-105 transition">
+                <i class="fa-solid fa-book-open-reader"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">Đọc hiểu ngữ liệu</h3>
+                <p class="text-xs text-slate-500 mt-1">Phân tích đoạn văn/thơ ngắn: phương thức biểu đạt, phong cách, biện pháp tu từ, ý chính.</p>
+                <span class="inline-block mt-2 text-[11px] font-semibold text-navy-600 bg-navy-50 px-2.5 py-0.5 rounded-full" id="count-reading">0 câu</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="text-sm font-semibold text-slate-700">Số lượng câu:</span>
+            <div class="flex gap-2">
+              <button onclick="setPracticeCount(5)" data-pcount="5" class="pcount-btn px-4 py-1.5 rounded-lg text-sm font-bold bg-navy-700 text-white">5 câu</button>
+              <button onclick="setPracticeCount(10)" data-pcount="10" class="pcount-btn px-4 py-1.5 rounded-lg text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">10 câu</button>
+              <button onclick="setPracticeCount(999)" data-pcount="999" class="pcount-btn px-4 py-1.5 rounded-lg text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Tất cả</button>
+            </div>
+          </div>
+          <button onclick="startPractice()" class="bg-navy-700 hover:bg-navy-800 text-white font-bold px-6 py-2.5 rounded-xl transition shadow-md flex items-center justify-center gap-2">
+            <i class="fa-solid fa-play"></i> Bắt đầu luyện
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Practice View -->
+      <div id="practice-active" class="hidden space-y-5">
+        <div class="flex items-center justify-between bg-white px-5 py-3.5 rounded-2xl border border-slate-200 shadow-sm">
+          <button onclick="exitPractice()" class="text-sm font-semibold text-slate-500 hover:text-navy-700 flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left"></i> Đổi dạng bài
+          </button>
+          <div class="flex items-center gap-3">
+            <span id="practice-type-badge" class="text-xs font-bold bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full"></span>
+            <span id="practice-progress-text" class="text-sm font-bold text-slate-800">Câu 1/5</span>
+          </div>
+        </div>
+
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+          <div id="practice-progress-bar" class="bg-navy-600 h-full transition-all duration-300" style="width: 20%"></div>
+        </div>
+
+        <div id="practice-question-container" class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="flex justify-end">
+          <button id="practice-next-btn" onclick="nextPracticeQuestion()" class="hidden bg-navy-700 hover:bg-navy-800 text-white font-bold px-6 py-3 rounded-xl transition shadow-md flex items-center gap-2">
+            Câu tiếp theo <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Practice Summary View -->
+      <div id="practice-summary" class="hidden bg-white p-8 rounded-3xl border border-slate-200 shadow-sm text-center space-y-5">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <h3 class="text-2xl font-extrabold text-slate-900">Hoàn thành lượt luyện tập!</h3>
+        <p class="text-slate-500 text-sm">Bạn đã trả lời đúng <b id="practice-score-text" class="text-navy-700 text-lg">0/0</b> câu. Các câu làm sai đã được tự động thêm vào mục <b>Chữa lỗi</b>.</p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button onclick="exitPractice()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-5 py-2.5 rounded-xl transition">Chọn dạng khác</button>
+          <button onclick="switchTab('mistakes')" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-5 py-2.5 rounded-xl transition flex items-center gap-2">
+            <i class="fa-solid fa-triangle-exclamation"></i> Xem sổ tay lỗi sai
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CHỮA LỖI ==================== -->
+    <section id="tab-mistakes" class="tab-content hidden fade-in space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Sổ tay Chữa lỗi sai</h2>
+          <p class="text-sm text-slate-500">Làm lại các câu đã sai cho đến khi khắc phục hoàn toàn</p>
+        </div>
+        <select id="mistake-filter" onchange="renderMistakes()" class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-navy-500 shadow-sm">
+          <option value="all">Tất cả dạng bài</option>
+          <option value="error">Xác định từ/cụm từ sai</option>
+          <option value="fill">Điền từ / cụm từ</option>
+          <option value="lit">Văn học & Tác giả</option>
+          <option value="reading">Đọc hiểu ngữ liệu</option>
+        </select>
+      </div>
+
+      <!-- Weakest area alert -->
+      <div id="weakest-area-card" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
+        <i class="fa-solid fa-chart-simple text-amber-600 text-xl mt-0.5"></i>
+        <div>
+          <h4 class="font-bold text-amber-900 text-sm">Phân tích điểm yếu</h4>
+          <p class="text-xs text-amber-800 mt-0.5" id="weakest-area-text"></p>
+        </div>
+      </div>
+
+      <div id="mistakes-list" class="space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: THI THỬ HSA ==================== -->
+    <section id="tab-exam" class="tab-content hidden fade-in space-y-6">
+      <!-- Exam Setup -->
+      <div id="exam-setup" class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+        <div class="max-w-2xl">
+          <span class="inline-block bg-indigo-50 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full mb-3">Mô phỏng thi trên máy tính</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mb-2">Thi thử Văn học – Ngôn ngữ HSA</h2>
+          <p class="text-sm text-slate-500 leading-relaxed">
+            Cấu trúc mô phỏng giống kỳ thi ĐGNL ĐHQG Hà Nội với đồng hồ đếm ngược, bảng điều hướng câu hỏi nhanh, tính năng gắn cờ câu chưa chắc chắn và chấm điểm theo thang 50.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <button onclick="selectExamMode(50, 60)" data-emode="50" class="emode-card p-5 rounded-2xl border-2 border-navy-600 bg-navy-50 text-left transition">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-extrabold text-navy-900 text-lg">Đề chuẩn 50 câu</span>
+              <i class="fa-solid fa-star text-amber-500"></i>
+            </div>
+            <p class="text-xs text-slate-600">Thời gian: <b>60 phút</b></p>
+            <p class="text-[11px] text-slate-500 mt-1">Đầy đủ 4 dạng như thi thật</p>
+          </button>
+
+          <button onclick="selectExamMode(20, 25)" data-emode="20" class="emode-card p-5 rounded-2xl border-2 border-slate-200 bg-white text-left transition hover:border-navy-400">
+            <div class="font-extrabold text-slate-900 text-lg mb-1">Đề rút gọn 20 câu</div>
+            <p class="text-xs text-slate-600">Thời gian: <b>25 phút</b></p>
+            <p class="text-[11px] text-slate-500 mt-1">Luyện phản xạ nhanh</p>
+          </button>
+
+          <button onclick="selectExamMode(15, 18)" data-emode="15" class="emode-card p-5 rounded-2xl border-2 border-slate-200 bg-white text-left transition hover:border-navy-400">
+            <div class="font-extrabold text-slate-900 text-lg mb-1">Đề tốc độ 15 câu</div>
+            <p class="text-xs text-slate-600">Thời gian: <b>18 phút</b></p>
+            <p class="text-[11px] text-slate-500 mt-1">Ôn tập nhanh giờ giải lao</p>
+          </button>
+        </div>
+
+        <button onclick="startExam()" class="bg-navy-700 hover:bg-navy-800 text-white font-bold px-8 py-3.5 rounded-2xl shadow-lg shadow-navy-700/20 transition flex items-center gap-2 text-base">
+          <i class="fa-solid fa-play"></i> Bắt đầu làm bài thi
+        </button>
+      </div>
+
+      <!-- Active Exam Interface -->
+      <div id="exam-active" class="hidden space-y-4">
+        <!-- Sticky Exam Header -->
+        <div class="bg-white border border-slate-200 rounded-2xl px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3 sticky top-14 md:top-2 z-20">
+          <div class="flex items-center gap-3">
+            <span class="bg-navy-100 text-navy-800 font-bold text-xs px-3 py-1 rounded-full" id="exam-title-badge">Đề chuẩn 50 câu</span>
+            <span class="text-xs text-slate-500 hidden sm:inline">Đã làm: <b id="exam-answered-count" class="text-slate-900">0/50</b></span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2 bg-rose-50 text-rose-700 border border-rose-200 px-3.5 py-1.5 rounded-xl font-mono font-bold text-sm md:text-base" id="exam-timer-box">
+              <i class="fa-regular fa-clock"></i> <span id="exam-timer">60:00</span>
+            </div>
+            <button onclick="confirmSubmitExam()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-4 py-1.5 rounded-xl transition shadow-sm">
+              Nộp bài
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-5 items-start">
+          <!-- Question Panel -->
+          <div class="lg:col-span-3 space-y-4">
+            <div id="exam-question-card" class="bg-white p-6 md:p-7 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <button onclick="prevExamQ()" id="exam-prev-btn" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-sm px-5 py-2.5 rounded-xl transition flex items-center gap-2">
+                <i class="fa-solid fa-chevron-left"></i> Câu trước
+              </button>
+              <button onclick="toggleFlagExamQ()" id="exam-flag-btn" class="bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-700 font-bold text-sm px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+                <i class="fa-regular fa-flag"></i> <span>Gắn cờ</span>
+              </button>
+              <button onclick="nextExamQ()" id="exam-next-btn" class="bg-navy-700 hover:bg-navy-800 text-white font-bold text-sm px-5 py-2.5 rounded-xl transition flex items-center gap-2">
+                Câu sau <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Navigator Grid -->
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm lg:sticky lg:top-20">
+            <h4 class="font-bold text-slate-800 text-sm mb-3 flex items-center justify-between">
+              <span>Danh sách câu hỏi</span>
+              <span class="text-[11px] font-normal text-slate-400">Nhấn để chuyển nhanh</span>
+            </h4>
+            <div id="exam-navigator" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-72 overflow-y-auto pr-1">
+              <!-- Rendered by JS -->
+            </div>
+            <div class="flex flex-wrap gap-x-3 gap-y-1.5 mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500">
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-navy-600 inline-block"></span> Đã làm</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Gắn cờ</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Chưa làm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exam Result View -->
+      <div id="exam-result" class="hidden space-y-6">
+        <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm text-center space-y-4">
+          <span class="inline-block bg-indigo-50 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full">Kết quả bài thi</span>
+          <div class="text-5xl md:text-6xl font-extrabold text-navy-700"><span id="res-score">0</span><span class="text-2xl text-slate-400">/50</span></div>
+          <p class="text-sm text-slate-500">Quy đổi theo thang điểm 50 của phần Văn học – Ngôn ngữ HSA</p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto pt-3">
+            <div class="bg-emerald-50 border border-emerald-100 p-3 rounded-2xl">
+              <div class="text-xl font-extrabold text-emerald-700" id="res-correct">0</div>
+              <div class="text-[11px] font-semibold text-emerald-600">Câu đúng</div>
+            </div>
+            <div class="bg-rose-50 border border-rose-100 p-3 rounded-2xl">
+              <div class="text-xl font-extrabold text-rose-700" id="res-wrong">0</div>
+              <div class="text-[11px] font-semibold text-rose-600">Câu sai</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 p-3 rounded-2xl">
+              <div class="text-xl font-extrabold text-slate-700" id="res-skip">0</div>
+              <div class="text-[11px] font-semibold text-slate-500">Bỏ qua</div>
+            </div>
+            <div class="bg-blue-50 border border-blue-100 p-3 rounded-2xl">
+              <div class="text-xl font-extrabold text-blue-700" id="res-time">00:00</div>
+              <div class="text-[11px] font-semibold text-blue-600">Thời gian làm</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3 pt-4">
+            <button onclick="resetExamToSetup()" class="bg-navy-700 hover:bg-navy-800 text-white font-bold px-6 py-2.5 rounded-xl transition">Thi đề mới</button>
+            <button onclick="switchTab('mistakes')" class="bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 font-bold px-6 py-2.5 rounded-xl transition">Chữa lỗi sai ngay</button>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-slate-900 text-lg mb-4">Phân tích điểm theo từng mảng</h3>
+          <div id="res-category-analysis" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="font-bold text-slate-900 text-lg">Xem lại chi tiết bài làm</h3>
+          <div id="res-review-list" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Confirm Modal (No native alert/confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 fade-in">
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
+        <i class="fa-solid fa-circle-question"></i>
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900" id="modal-title">Xác nhận nộp bài?</h3>
+      <p class="text-sm text-slate-500" id="modal-desc">Bạn có chắc chắn muốn kết thúc bài thi và chấm điểm ngay?</p>
+      <div class="flex justify-end gap-3 pt-2">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Hủy bỏ</button>
+        <button id="modal-confirm-btn" class="px-5 py-2 rounded-xl text-sm font-bold bg-navy-700 hover:bg-navy-800 text-white transition">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-5 right-5 z-50 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-xl hidden items-center gap-2 fade-in">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toast-msg">Thông báo</span>
+  </div>
+
+<script>
+// ==================== DỮ LIỆU LÝ THUYẾT ====================
+const THEORY_DATA = [
+  {
+    id: 't1', category: 'Chính tả & Từ vựng', title: 'Phân biệt từ ghép và từ láy',
+    content: '• <b>Từ ghép</b>: Các tiếng có quan hệ về nghĩa (ghép đẳng lập: <i>sách vở, tươi tốt</i>; ghép chính phụ: <i>xe đạp, xanh ngắt</i>).\n• <b>Từ láy</b>: Các tiếng có quan hệ về âm (láy âm đầu, láy vần, láy toàn bộ). Đặc biệt chú ý các từ dễ nhầm như <i>tươi tắn</i> (láy), <i>chùa chiền</i> (láy), nhưng <i>tươi tốt</i> (ghép), <i>mặt mũi</i> (ghép).',
+    example: '“Bồn chồn” là từ láy vần; “học hỏi” là từ ghép đẳng lập vì cả hai tiếng đều có nghĩa.',
+    tip: 'Mẹo HSA: Thử đảo vị trí hoặc tách nghĩa từng tiếng. Nếu cả hai tiếng đều có nghĩa gốc rõ ràng liên quan đến nhau → Từ ghép.'
+  },
+  {
+    id: 't2', category: 'Chính tả & Từ vựng', title: 'Các lỗi dùng từ thường gặp (từ Hán Việt)',
+    content: '• <b>Dùng sai nghĩa</b>: Ví dụ nhầm <i>yếu điểm</i> (điểm quan trọng) với <i>điểm yếu</i> (nhược điểm); nhầm <i>bàng quan</i> (đứng ngoài thờ ơ) với <i>bàng quang</i> (cơ quan bài tiết); nhầm <i>tối ưu hóa</i>, <i>vô hình chung</i> (sai) → phải là <i>vô hình trung</i>.',
+    example: 'Sai: “Khí hậu khắc nghiệt là yếu điểm của vùng này.” → Sửa: “điểm yếu”.',
+    tip: 'Mẹo HSA: Luôn cảnh giác với các cặp từ: yếu điểm/điểm yếu, bàng quan/bàng quang, xán lạn/sáng lạn, chắp bút/chấp bút, tham quan/thăm quan.'
+  },
+  {
+    id: 't3', category: 'Chính tả & Từ vựng', title: 'Lỗi thừa từ, lặp từ và sai phong cách',
+    content: '• <b>Thừa từ</b>: Do không hiểu rõ nghĩa yếu tố Hán Việt. Ví dụ: <i>“đại đa số mọi người”</i>, <i>“chết tử vong”</i>, <i>“tái diễn trở lại”</i>, <i>“bàn tay thủ công”</i>.\n• <b>Sai phong cách</b>: Dùng từ khẩu ngữ, tiếng lóng trong văn bản hành chính hoặc khoa học.',
+    example: 'Sai: “Bệnh nhân đã tử vong chết tại bệnh viện.” → Bỏ từ “chết”.',
+    tip: 'Mẹo HSA: Gặp cụm từ ghép hai từ đồng nghĩa cạnh nhau (tái diễn lại, tối ưu nhất, hợp tác với nhau cùng) thường là lỗi thừa từ.'
+  },
+  {
+    id: 't4', category: 'Ngữ pháp & Câu', title: 'Lỗi thiếu chủ ngữ (biến chủ ngữ thành trạng ngữ)',
+    content: 'Thường xảy ra khi người viết đặt giới từ <i>Qua, Bằng, Với, Từ, Trong, Nhờ</i> ở đầu câu mà quên bỏ dấu phẩy hoặc không thêm chủ ngữ phía sau.',
+    example: 'Sai: “Qua tác phẩm Tắt đèn đã tố cáo xã hội thực dân phong kiến.” → Sửa: Bỏ chữ “Qua” hoặc thay “đã tố cáo” bằng “, tác giả đã tố cáo”.',
+    tip: 'Mẹo HSA: Thấy đầu câu có giới từ + dấu phẩy, hãy khoanh tròn kiểm tra ngay phía sau có chủ ngữ riêng hay không.'
+  },
+  {
+    id: 't5', category: 'Ngữ pháp & Câu', title: 'Lỗi logic và sai quan hệ từ',
+    content: '• <b>Dùng sai cặp quan hệ từ</b>: Nguyên nhân - kết quả (Vì... nên...); Tương phản (Tuy... nhưng...); Giả thiết (Nếu... thì...). Không ghép chéo như <i>“Vì... nhưng...”</i>.\n• <b>Lỗi logic</b>: Liệt kê các đối tượng không cùng cấp độ hoặc mâu thuẫn ngữ nghĩa.',
+    example: 'Sai: “Trên bàn có sách, vở, bút và đồ dùng học tập.” → Đồ dùng học tập bao hàm cả sách, vở, bút.',
+    tip: 'Mẹo HSA: Với câu liệt kê, hãy kiểm tra xem có khái niệm nào bao trùm các khái niệm còn lại không.'
+  },
+  {
+    id: 't6', category: 'Đọc hiểu văn bản', title: '6 Phương thức biểu đạt (PTBĐ)',
+    content: '1. <b>Tự sự</b>: Kể chuỗi sự việc có nhân vật, diễn biến.\n2. <b>Miêu tả</b>: Tái hiện hình ảnh, màu sắc, đường nét.\n3. <b>Biểu cảm</b>: Bộc lộ trực tiếp cảm xúc, thái độ.\n4. <b>Nghị luận</b>: Bàn bạc, đưa ra lý lẽ và dẫn chứng.\n5. <b>Thuyết minh</b>: Cung cấp tri thức khách quan, số liệu.\n6. <b>Hành chính - công vụ</b>: Văn bản quy phạm, đơn từ.',
+    example: 'Đoạn văn có số liệu khoa học, định nghĩa trung lập → Thuyết minh. Đoạn văn có lý lẽ thuyết phục người đọc → Nghị luận.',
+    tip: 'Mẹo HSA: Phân biệt nhanh PTBĐ <i>chính</i> (xuất hiện xuyên suốt, mục đích lớn nhất) với các PTBĐ <i>kết hợp</i>.'
+  },
+  {
+    id: 't7', category: 'Đọc hiểu văn bản', title: '6 Phong cách ngôn ngữ (PCNN)',
+    content: '• <b>Nghệ thuật</b>: Văn học, giàu hình ảnh và cảm xúc.\n• <b>Báo chí</b>: Tin tức, thời sự, ngắn gọn, có ngày tháng/địa điểm.\n• <b>Chính luận</b>: Bàn về chính trị, xã hội, đạo đức, giàu tính thuyết phục.\n• <b>Khoa học</b>: Thuật ngữ chuyên ngành, chính xác, khách quan.\n• <b>Sinh hoạt</b>: Giao tiếp hàng ngày, khẩu ngữ.\n• <b>Hành chính</b>: Luật pháp, nghị định.',
+    example: 'Bản tin trên báo Tuổi Trẻ có ghi “Sáng 10/5, tại Hà Nội...” → PCNN báo chí.',
+    tip: 'Mẹo HSA: Chú ý <i>nguồn trích dẫn</i> ở cuối ngữ liệu đọc hiểu, đó là gợi ý rất rõ ràng để xác định PCNN.'
+  },
+  {
+    id: 't8', category: 'Đọc hiểu văn bản', title: 'Các biện pháp tu từ phổ biến',
+    content: '• <b>So sánh</b>: Có từ so sánh (như, tựa, là, bằng...).\n• <b>Ẩn dụ</b>: Gọi tên sự vật này bằng tên sự vật khác có nét <i>tương đồng</i> (người cha mái tóc bạc).\n• <b>Hoán dụ</b>: Gọi tên sự vật bằng dấu hiệu có quan hệ <i>gần gũi/tương cận</i> (bàn tay ta làm nên tất cả).\n• <b>Nhân hóa</b>, <b>Điệp ngữ</b>, <b>Nói quá</b>, <b>Nói giảm nói tránh</b>, <b>Đảo ngữ</b>, <b>Câu hỏi tu từ</b>.',
+    example: '“Áo chàm đưa buổi phân ly” → Hoán dụ (lấy trang phục chỉ người dân Việt Bắc).',
+    tip: 'Mẹo HSA: Ẩn dụ dựa trên sự <i>giống nhau</i>; Hoán dụ dựa trên sự <i>đi liền với nhau</i> (bộ phận-toàn thể, dấu hiệu-sự vật).'
+  },
+  {
+    id: 't9', category: 'Văn học Việt Nam', title: 'Các giai đoạn văn học Việt Nam trọng tâm',
+    content: '• <b>Trung đại (TK X - XIX)</b>: Chữ Hán, chữ Nôm, tính quy phạm, cảm hứng yêu nước và nhân đạo (Nguyễn Trãi, Nguyễn Du, Hồ Xuân Hương).\n• <b>Hiện đại 1900 - 1945</b>: Phong trào Thơ mới (Xuân Diệu, Huy Cận, Hàn Mặc Tử), văn xuôi hiện thực (Nam Cao, Vũ Trọng Phụng, Ngô Tất Tố), văn xuôi lãng mạn (Thạch Lam).\n• <b>1945 - 1975</b>: Văn học cách mạng, khuynh hướng sử thi và cảm hứng lãng mạn (Tố Hữu, Quang Dũng, Nguyễn Khoa Điềm, Nguyễn Trung Thành, Kim Lân).',
+    example: '<i>Chí Phèo</i> (Nam Cao) thuộc dòng văn học hiện thực phê phán 1930 - 1945.',
+    tip: 'Mẹo HSA: Ghi nhớ phong cách nghệ thuật đặc trưng của từng tác giả để giải quyết nhanh câu hỏi nhận định văn học.'
+  },
+  {
+    id: 't10', category: 'Văn học Việt Nam', title: 'Thể thơ và đặc trưng hình thức',
+    content: '• <b>Lục bát</b>: Cặp 6-8, hiệp vần ở tiếng thứ 6 câu lục và tiếng thứ 6, 8 câu bát.\n• <b>Thất ngôn bát cú Đường luật</b>: 8 câu, mỗi câu 7 chữ, đối ở cặp thực (3-4) và cặp luận (5-6).\n• <b>Song thất lục bát</b>: Cặp 7-7-6-8 (Chinh phụ ngâm).\n• <b>Thơ tự do</b>: Số chữ, số câu không bị gò bó.',
+    example: '<i>Truyện Kiều</i> viết bằng thể thơ lục bát; <i>Tây Tiến</i> viết bằng thể thơ bảy chữ hiện đại.',
+    tip: 'Mẹo HSA: Đếm nhanh số tiếng trong 2-4 dòng đầu để loại ngay các đáp án sai thể thơ.'
+  }
+];
+
+// ==================== NGÂN HÀNG 55 CÂU HỎI CHUẨN HSA ====================
+const TYPE_LABELS = {
+  error: 'Xác định từ/cụm từ sai',
+  fill: 'Điền từ / cụm từ',
+  lit: 'Văn học & Tác giả',
+  reading: 'Đọc hiểu ngữ liệu'
+};
+
+const QUESTIONS_DB = [
+  // --- DẠNG 1: XÁC ĐỊNH TỪ/CỤM TỪ SAI (14 câu) ---
+  {
+    id: 'e1', type: 'error',
+    q: 'Xác định một từ/cụm từ SAI về ngữ pháp/ngữ nghĩa/logic/phong cách trong câu sau:\n“Qua tác phẩm <u>Vợ chồng A Phủ</u> <u>đã tố cáo</u> tội ác dã man của <u>giai cấp thống trị</u> miền núi.”',
+    options: ['Qua tác phẩm', 'Vợ chồng A Phủ', 'đã tố cáo', 'giai cấp thống trị'],
+    answer: 0,
+    explain: 'Lỗi thiếu chủ ngữ. Đặt giới từ “Qua” ở đầu câu làm toàn bộ cụm “Qua tác phẩm Vợ chồng A Phủ” biến thành trạng ngữ. Cần bỏ từ “Qua” để “tác phẩm Vợ chồng A Phủ” làm chủ ngữ.'
+  },
+  {
+    id: 'e2', type: 'error',
+    q: 'Xác định một từ/cụm từ SAI trong câu sau:\n“Kỹ năng giao tiếp còn <u>rụt rè</u> chính là <u>yếu điểm</u> lớn nhất khiến bạn ấy <u>chưa tự tin</u> khi <u>phỏng vấn</u>.”',
+    options: ['rụt rè', 'yếu điểm', 'chưa tự tin', 'phỏng vấn'],
+    answer: 1,
+    explain: '“Yếu điểm” nghĩa là điểm quan trọng, điểm cốt yếu (không phải điểm yếu). Trong ngữ cảnh này phải dùng “điểm yếu” hoặc “nhược điểm”.'
+  },
+  {
+    id: 'e3', type: 'error',
+    q: 'Xác định một từ/cụm từ SAI trong câu sau:\n“Đội ngũ tình nguyện viên <u>đã</u> <u>tham gia</u> tích cực vào chiến dịch <u>mùa hè xanh</u> với tinh thần <u>bàng quan</u>.”',
+    options: ['đã', 'tham gia', 'mùa hè xanh', 'bàng quan'],
+    answer: 3,
+    explain: '“Bàng quan” nghĩa là đứng ngoài, thờ ơ, không quan tâm. Không phù hợp với ngữ cảnh “tích cực”. Có thể thay bằng “nhiệt huyết”, “tự nguyện”, “lạc quan”.'
+  },
+  {
+    id: 'e4', type: 'error',
+    q: 'Xác định một từ/cụm từ SAI trong câu sau:\n“Nhờ sự <u>nỗ lực</u> không ngừng, cô ấy đã <u>tái diễn</u> trở lại <u>vị trí</u> quán quân năm ngoái.”',
+    options: ['nỗ lực', 'tái diễn', 'vị trí', 'không có lỗi sai'],
+    answer: 1,
+    explain: '“Tái diễn” thường dùng cho sự việc tiêu cực (bệnh tái diễn, bạo lực tái diễn) và bản thân đã mang nghĩa “trở lại”. Nên thay bằng “giành lại” hoặc “tái lập”.'
+  },
+  {
+    id: 'e5', type: 'error',
+    q: 'Xác định một từ/cụm từ SAI trong câu sau:\n“Trên sân khấu <u>văn nghệ</u> có đầy đủ <u>học sinh</u>, giáo viên, phụ huynh và <u>nhiều</u> <u>người xem</u>.”',
+    options: ['văn nghệ', 'học sinh', 'nhiều', 'người xem'],
+    answer: 3,
+    explain: 'Lỗi logic: học sinh, giáo viên, phụ huynh không cùng cấp độ với “người xem” khi liệt kê chung nếu “người xem” bao hàm cả họ. Có thể sửa thành “nhiều khán giả khác”.'
+  },
+  {
+    id: 'e6', type: 'error',
+    q: 'Xác định một từ/cụm từ SAI trong câu sau:\n“Vì <u>thời tiết</u> chuyển biến <u>xấu đột ngột</u> <u>nhưng</u> chuyến bay vẫn <u>cất cánh</u> đúng giờ.”',
+    options: ['thời tiết', 'xấu đột ngột', 'nhưng', 'cất cánh'],
+    answer: 2,
+    explain: 'Sai cặp quan hệ từ. “Vì” chỉ nguyên nhân phải đi với “nên”; ở đây mang nghĩa tương phản thì phải thay “Vì” bằng “Tuy” hoặc “Mặc dù”.'
+  },
+  {
+    id: 'e7', type: 'error',
+    q: 'Xác định một từ/cụm từ SAI trong câu sau:\n“Cả lớp đang <u>chăm chú</u> lắng nghe thầy giáo giảng bài về <u>cấu trúc</u> <u>câu phức</u> <u>tối ưu nhất</u>.”',
+    options: ['chăm chú', 'cấu trúc', 'câu phức', 'tối ưu nhất'],
+    answer: 3,
+    explain: 'Lỗi thừa từ: “tối ưu” đã mang nghĩa “tốt nhất, hoàn hảo nhất”, không dùng kèm từ “nhất”.'
+  },
+  {
+    id: 'e8', type: 'error',
+    q: 'Xác định một từ/cụm từ SAI trong câu sau:\n“Trong báo cáo khoa học, tác giả nhận định rằng <u>hiện tượng này</u> <u>ngon lành</u> hơn so với <u>giả thuyết</u> <u>ban đầu</u>.”',
+    options: ['hiện tượng này', 'ngon lành', 'giả thuyết', 'ban đầu'],
+    answer: 1,
+    explain: 'Lỗi phong cách: “ngon lành” là từ khẩu ngữ, không phù hợp với phong cách ngôn ngữ khoa học.'
+  },
+  {
+    id: 'e9', type: 'error',
+    q: 'Xác định một từ/cụm từ SAI trong câu sau:\n“Những <u>cổ vật</u> này được <u>khai quật</u> tại <u>khu di tích</u> và có <u>niên đại</u> khoảng năm trăm tuổi.”',
+    options: ['cổ vật', 'khai quật', 'khu di tích', 'niên đại'],
+    answer: 3,
+    explain: '“Niên đại” chỉ khoảng thời gian thuộc một thời đại/triều đại cụ thể (ví dụ: niên đại thế kỷ XV), không đi trực tiếp với đơn vị “tuổi”. Nên dùng “tuổi đời” hoặc “niên đại khoảng 500 năm”.'
+  },
+  {
+    id: 'e10', type: 'error',
+    q: 'Xác định một từ/cụm từ SAI trong câu sau:\n“Cuốn tiểu thuyết vừa <u>ra mắt</u> đã nhận được <u>sự hưởng ứng</u> nhiệt tình từ <u>đại đa số</u> <u>mọi độc giả</u>.”',
+    options: ['ra mắt', 'sự hưởng ứng', 'đại đa số', 'mọi độc giả'],
+    answer: 2,
+    explain: 'Lỗi mâu thuẫn ngữ nghĩa/thừa từ: “đại đa số” (phần lớn) không đi cùng “mọi” (tất cả). Chỉ nên dùng “đại đa số độc giả” hoặc “mọi độc giả”.'
+  },
+  {
+    id: 'e11', type: 'error',
+    q: 'Xác định một từ/cụm từ SAI trong câu sau:\n“Nhằm mục đích <u>nâng cao</u> ý thức <u>bảo vệ môi trường</u> của người dân trong <u>khu vực</u> <u>nội thành</u>.”',
+    options: ['nâng cao', 'bảo vệ môi trường', 'khu vực', 'nội thành'],
+    answer: 0,
+    explain: 'Đây là câu thiếu cả chủ ngữ và vị ngữ (cả câu chỉ là một cụm trạng ngữ chỉ mục đích bắt đầu bằng “Nhằm mục đích...”). Cần thêm nòng cốt câu ở phía sau.'
+  },
+  {
+    id: 'e12', type: 'error',
+    q: 'Xác định một từ/cụm từ SAI trong câu sau:\n“Hành động <u>vô hình chung</u> đó đã làm <u>rạn nứt</u> <u>tình cảm</u> <u>gắn bó</u> giữa hai người.”',
+    options: ['vô hình chung', 'rạn nứt', 'tình cảm', 'gắn bó'],
+    answer: 0,
+    explain: 'Sai chính tả/từ Hán Việt: từ đúng phải là “vô hình trung” (nghĩa là tuy không cố ý nhưng trên thực tế lại trở thành như vậy).'
+  },
+  {
+    id: 'e13', type: 'error',
+    q: 'Xác định một từ/cụm từ SAI trong câu sau:\n“Chuyến <u>tham quan</u> bảo tàng lịch sử đã <u>để lại</u> trong <u>tôi</u> những ấn tượng <u>sáng lạn</u>.”',
+    options: ['tham quan', 'để lại', 'tôi', 'sáng lạn'],
+    answer: 3,
+    explain: 'Dùng từ chưa chính xác: “xán lạn” (rực rỡ, tươi sáng) dùng cho tương lai/tiền đồ, còn “ấn tượng” thường đi với “sâu sắc”, “khó phai”.'
+  },
+  {
+    id: 'e14', type: 'error',
+    q: 'Xác định một từ/cụm từ SAI trong câu sau:\n“Bằng những <u>lập luận</u> chặt chẽ <u>cùng</u> <u>dẫn chứng</u> xác thực đã <u>thuyết phục</u> hoàn toàn người nghe.”',
+    options: ['lập luận', 'cùng', 'dẫn chứng', 'thuyết phục'],
+    answer: 3,
+    explain: 'Lỗi thiếu chủ ngữ do dùng “Bằng...” ở đầu câu. Cần bỏ “Bằng” hoặc thêm chủ ngữ “, tác giả đã thuyết phục...”.'
+  },
+
+  // --- DẠNG 2: ĐIỀN TỪ / CỤM TỪ THÍCH HỢP (14 câu) ---
+  {
+    id: 'f1', type: 'fill',
+    q: 'Chọn từ thích hợp điền vào chỗ trống:\n“Trước những biến động khó lường của thị trường, doanh nghiệp cần có chiến lược thích ứng _______ để phát triển bền vững.”',
+    options: ['linh hoạt', 'cứng nhắc', 'ngẫu nhiên', 'bồng bột'],
+    answer: 0,
+    explain: '“Linh hoạt” (mềm dẻo, uyển chuyển theo hoàn cảnh) phù hợp nhất với yêu cầu “thích ứng” trước biến động.'
+  },
+  {
+    id: 'f2', type: 'fill',
+    q: 'Chọn cặp từ thích hợp điền vào chỗ trống:\n“_______ công nghệ trí tuệ nhân tạo phát triển mạnh mẽ _______ con người vẫn giữ vai trò trung tâm trong sáng tạo nghệ thuật.”',
+    options: ['Vì ... nên', 'Mặc dù ... nhưng', 'Không những ... mà còn', 'Nếu ... thì'],
+    answer: 1,
+    explain: 'Hai vế mang quan hệ nhượng bộ - tương phản nên cần cặp quan hệ từ “Mặc dù ... nhưng”.'
+  },
+  {
+    id: 'f3', type: 'fill',
+    q: 'Chọn từ Hán Việt thích hợp điền vào chỗ trống:\n“Những câu ca dao _______ sâu sắc tình yêu quê hương đất nước đã đi vào tiềm thức bao thế hệ.”',
+    options: ['phản bác', 'hàm chứa', 'loại trừ', 'phân hủy'],
+    answer: 1,
+    explain: '“Hàm chứa” nghĩa là chứa đựng bên trong một cách sâu sắc, kín đáo.'
+  },
+  {
+    id: 'f4', type: 'fill',
+    q: 'Chọn từ thích hợp điền vào chỗ trống:\n“Giọng văn của Thạch Lam nhẹ nhàng, _______, thấm đẫm chất thơ và tình người ấm áp.”',
+    options: ['cay nghiệt', 'gay gắt', 'tinh tế', 'hùng hồn'],
+    answer: 2,
+    explain: 'Đặc trưng phong cách Thạch Lam là sự nhẹ nhàng, tinh tế, sâu lắng, giàu chất thơ.'
+  },
+  {
+    id: 'f5', type: 'fill',
+    q: 'Chọn từ láy thích hợp điền vào chỗ trống:\n“Mặt hồ buổi sớm _______ sương mù, tạo nên khung cảnh huyền ảo như chốn bồng lai.”',
+    options: ['bảng lảng', 'rào rạt', 'dữ dội', 'ào ạt'],
+    answer: 0,
+    explain: '“Bảng lảng” miêu tả trạng thái sương, khói bay nhẹ, lơ lửng, mờ ảo rất hợp với mặt hồ buổi sớm.'
+  },
+  {
+    id: 'f6', type: 'fill',
+    q: 'Chọn từ thích hợp điền vào chỗ trống:\n“Sau khi nghe phân tích thấu đáo, hai bên đã đạt được sự _______ trong phương án giải quyết.”',
+    options: ['bất đồng', 'đồng thuận', 'phân hóa', 'xung đột'],
+    answer: 1,
+    explain: '“Đồng thuận” nghĩa là cùng chung ý kiến, đồng ý với nhau.'
+  },
+  {
+    id: 'f7', type: 'fill',
+    q: 'Chọn từ thích hợp điền vào chỗ trống:\n“Chính sự _______ giữa nội dung tư tưởng và hình thức nghệ thuật đã tạo nên sức sống lâu bền cho tác phẩm.”',
+    options: ['tách rời', 'mâu thuẫn', 'hài hòa', 'đối lập'],
+    answer: 2,
+    explain: 'Một tác phẩm xuất sắc luôn cần sự “hài hòa” (thống nhất, cân đối) giữa nội dung và hình thức.'
+  },
+  {
+    id: 'f8', type: 'fill',
+    q: 'Chọn từ thích hợp điền vào chỗ trống:\n“Nhà văn đã _______ xây dựng những chi tiết nghệ thuật đắt giá nhằm làm nổi bật bi kịch nhân vật.”',
+    options: ['cẩu thả', 'công phu', 'tình cờ', 'qua loa'],
+    answer: 1,
+    explain: '“Công phu” nghĩa là đầu tư nhiều công sức, tâm huyết, chăm chút tỉ mỉ.'
+  },
+  {
+    id: 'f9', type: 'fill',
+    q: 'Chọn từ thích hợp điền vào chỗ trống:\n“Trong văn học trung đại, thiên nhiên thường được miêu tả với bút pháp _______, giàu tính ước lệ tượng trưng.”',
+    options: ['chụp ảnh', 'cổ điển', 'siêu thực', 'tự nhiên chủ nghĩa'],
+    answer: 1,
+    explain: 'Văn học trung đại gắn liền với bút pháp cổ điển, ước lệ, tượng trưng.'
+  },
+  {
+    id: 'f10', type: 'fill',
+    q: 'Chọn từ thích hợp điền vào chỗ trống:\n“Môi trường giáo dục cởi mở giúp học sinh _______ khả năng tư duy phản biện và tự học.”',
+    options: ['kìm hãm', 'phát huy', 'triệt tiêu', 'thu hẹp'],
+    answer: 1,
+    explain: '“Phát huy” nghĩa là làm cho phẩm chất/năng lực vốn có tỏa sáng và phát triển mạnh hơn.'
+  },
+  {
+    id: 'f11', type: 'fill',
+    q: 'Chọn từ thích hợp điền vào chỗ trống:\n“Tác giả đã mượn hình ảnh dòng sông để _______ dòng chảy bất tận của thời gian và lịch sử.”',
+    options: ['ẩn dụ cho', 'phủ nhận', 'xóa bỏ', 'chứng minh'],
+    answer: 0,
+    explain: 'Dòng sông và thời gian có nét tương đồng (cùng chảy trôi không ngừng) → “ẩn dụ cho”.'
+  },
+  {
+    id: 'f12', type: 'fill',
+    q: 'Chọn từ thích hợp điền vào chỗ trống:\n“Thái độ _______ trước nỗi đau của đồng loại là biểu hiện đáng buồn của sự vô cảm.”',
+    options: ['trắc ẩn', 'thờ ơ', 'sẻ chia', 'đồng cảm'],
+    answer: 1,
+    explain: '“Thờ ơ” đồng nghĩa với sự lãnh đạm, vô cảm.'
+  },
+  {
+    id: 'f13', type: 'fill',
+    q: 'Chọn từ thích hợp điền vào chỗ trống:\n“Các giá trị văn hóa truyền thống cần được _______ và phát triển phù hợp với đời sống đương đại.”',
+    options: ['bảo tồn', 'đào thải', 'quên lãng', 'đóng băng'],
+    answer: 0,
+    explain: 'Cụm từ cố định trong văn bản nghị luận xã hội: “bảo tồn và phát triển”.'
+  },
+  {
+    id: 'f14', type: 'fill',
+    q: 'Chọn từ thích hợp điền vào chỗ trống:\n“Bài nghị luận có bố cục _______, lập luận sắc bén và dẫn chứng cập nhật.”',
+    options: ['rời rạc', 'lộn xộn', 'mạch lạc', 'mơ hồ'],
+    answer: 2,
+    explain: '“Mạch lạc” nghĩa là rõ ràng, liên kết chặt chẽ với nhau.'
+  },
+
+  // --- DẠNG 3: VĂN HỌC & TÁC GIẢ (14 câu) ---
+  {
+    id: 'l1', type: 'lit',
+    q: 'Tác phẩm nào sau đây KHÔNG phải của nhà văn Nam Cao?',
+    options: ['Chí Phèo', 'Lão Hạc', 'Đời thừa', 'Tắt đèn'],
+    answer: 3,
+    explain: '“Tắt đèn” là tiểu thuyết nổi tiếng của nhà văn Ngô Tất Tố, không phải Nam Cao.'
+  },
+  {
+    id: 'l2', type: 'lit',
+    q: 'Tập thơ “Việt Bắc” (1946 - 1954) được sáng tác bởi tác giả nào?',
+    options: ['Quang Dũng', 'Tố Hữu', 'Chính Hữu', 'Nguyễn Khoa Điềm'],
+    answer: 1,
+    explain: 'Tập thơ “Việt Bắc” là đỉnh cao nghệ thuật của thơ Tố Hữu trong kháng chiến chống Pháp.'
+  },
+  {
+    id: 'l3', type: 'lit',
+    q: 'Truyện Kiều của Nguyễn Du được viết bằng chữ gì và theo thể thơ nào?',
+    options: ['Chữ Hán – Thất ngôn bát cú', 'Chữ Nôm – Song thất lục bát', 'Chữ Nôm – Lục bát', 'Chữ Quốc ngữ – Lục bát'],
+    answer: 2,
+    explain: 'Truyện Kiều gồm 3254 câu thơ lục bát viết bằng chữ Nôm.'
+  },
+  {
+    id: 'l4', type: 'lit',
+    q: '“Bà chúa thơ Nôm” là danh hiệu văn học dùng để chỉ tác giả nào?',
+    options: ['Đoàn Thị Điểm', 'Bà Huyện Thanh Quan', 'Hồ Xuân Hương', 'Sương Nguyệt Anh'],
+    answer: 2,
+    explain: 'Hồ Xuân Hương được Xuân Diệu và hậu thế mệnh danh là “Bà chúa thơ Nôm” với giọng thơ sắc sảo, giàu tính dân tộc.'
+  },
+  {
+    id: 'l5', type: 'lit',
+    q: 'Nhân vật Tràng là nhân vật chính trong truyện ngắn nào?',
+    options: ['Vợ nhặt (Kim Lân)', 'Vợ chồng A Phủ (Tô Hoài)', 'Làng (Kim Lân)', 'Chiếc thuyền ngoài xa (Nguyễn Minh Châu)'],
+    answer: 0,
+    explain: 'Anh cu Tràng là nhân vật chính trong truyện ngắn “Vợ nhặt” của Kim Lân, lấy bối cảnh nạn đói năm 1945.'
+  },
+  {
+    id: 'l6', type: 'lit',
+    q: 'Bài thơ “Tây Tiến” của Quang Dũng mang âm hưởng chủ đạo nào?',
+    options: ['Hài hước, trào phúng', 'Lãng mạn và bi tráng', 'Nhẹ nhàng, thôn dã', 'Sầu muộn, bi lụy'],
+    answer: 1,
+    explain: '“Tây Tiến” nổi bật với cảm hứng lãng mạn và tinh thần bi tráng, khắc họa vẻ đẹp hào hoa, kiêu hùng của người lính.'
+  },
+  {
+    id: 'l7', type: 'lit',
+    q: 'Ai là tác giả của tùy bút “Người lái đò Sông Đà”?',
+    options: ['Hoàng Phủ Ngọc Tường', 'Nguyễn Tuân', 'Nguyễn Trung Thành', 'Vũ Trọng Phụng'],
+    answer: 1,
+    explain: '“Người lái đò Sông Đà” in trong tập “Sông Đà” (1960) của nhà văn Nguyễn Tuân.'
+  },
+  {
+    id: 'l8', type: 'lit',
+    q: 'Đoạn trích “Đất Nước” trong chương trình Ngữ văn thuộc trường ca nào của Nguyễn Khoa Điềm?',
+    options: ['Mặt đường khát vọng', 'Đường tới thành phố', 'Bài ca những người đi tới biển', 'Lửa và hoa'],
+    answer: 0,
+    explain: 'Đoạn trích “Đất Nước” thuộc chương V của trường ca “Mặt đường khát vọng” (1971).'
+  },
+  {
+    id: 'l9', type: 'lit',
+    q: 'Bài thơ “Sóng” của Xuân Quỳnh được viết theo thể thơ nào?',
+    options: ['Lục bát', 'Năm chữ (ngũ ngôn)', 'Bảy chữ', 'Tự do'],
+    answer: 1,
+    explain: 'Bài thơ “Sóng” được viết theo thể thơ 5 chữ, giàu nhạc điệu mô phỏng nhịp sóng vỗ.'
+  },
+  {
+    id: 'l10', type: 'lit',
+    q: '“Bình Ngô đại cáo” của Nguyễn Trãi được xem là gì của dân tộc Việt Nam?',
+    options: ['Bản tuyên ngôn độc lập thứ nhất', 'Bản tuyên ngôn độc lập thứ hai (thiên cổ hùng văn)', 'Tập sử thi đầu tiên', 'Bộ luật thành văn đầu tiên'],
+    answer: 1,
+    explain: '“Bình Ngô đại cáo” được coi là bản tuyên ngôn độc lập thứ hai của dân tộc (sau bài thơ thần Nam quốc sơn hà).'
+  },
+  {
+    id: 'l11', type: 'lit',
+    q: 'Nhân vật Huấn Cao trong truyện ngắn “Chữ người tử tù” hội tụ những vẻ đẹp nào?',
+    options: ['Tài năng viết chữ đẹp, khí phách hiên ngang, thiên lương trong sáng', 'Giàu có, quyền lực, thông minh', 'Nhút nhát, cần cù, cam chịu', 'Hài hước, sắc sảo, thực dụng'],
+    answer: 0,
+    explain: 'Huấn Cao là hình tượng lý tưởng của Nguyễn Tuân: tài hoa, khí phách, thiên lương.'
+  },
+  {
+    id: 'l12', type: 'lit',
+    q: 'Phong trào Thơ mới (1932 - 1945) đánh dấu sự thắng thế của khuynh hướng nào?',
+    options: ['Cái “tôi” cá nhân lãng mạn', 'Văn học cung đình', 'Chủ nghĩa hiện thực xã hội chủ nghĩa', 'Thơ cách mạng'],
+    answer: 0,
+    explain: 'Thơ mới giải phóng cái “tôi” cá nhân khỏi những khuôn mẫu ước lệ của thơ trung đại.'
+  },
+  {
+    id: 'l13', type: 'lit',
+    q: 'Tác phẩm “Ai đã đặt tên cho dòng sông?” của Hoàng Phủ Ngọc Tường viết về dòng sông nào?',
+    options: ['Sông Hồng', 'Sông Đà', 'Sông Hương', 'Sông Cửu Long'],
+    answer: 2,
+    explain: 'Bút ký nổi tiếng này khắc họa vẻ đẹp đa diện của sông Hương (xứ Huế).'
+  },
+  {
+    id: 'l14', type: 'lit',
+    q: 'Dòng văn học nào phản ánh sâu sắc nỗi khổ của người nông dân dưới ách thực dân phong kiến trước 1945?',
+    options: ['Văn học hiện thực phê phán', 'Văn học trinh thám', 'Văn học hậu hiện đại', 'Văn học khoa học viễn tưởng'],
+    answer: 0,
+    explain: 'Các đại diện tiêu biểu gồm Ngô Tất Tố, Nam Cao, Nguyễn Công Hoan, Vũ Trọng Phụng.'
+  },
+
+  // --- DẠNG 4: ĐỌC HIỂU NGỮ LIỆU (13 câu) ---
+  {
+    id: 'r1', type: 'reading',
+    passage: '“Ta đi giữa ban ngày\nTrên đường cái, ung dung ta bước\nĐường ta rộng thênh thang tám thước\nĐường Bắc Sơn, Đình Cả, Thái Nguyên\nĐường qua Tây Bắc, đường lên Điện Biên\nĐường cách mạng, dài theo kháng chiến...”\n(Trích “Ta đi tới” – Tố Hữu)',
+    q: 'Biện pháp tu từ nào nổi bật nhất trong đoạn thơ trên?',
+    options: ['Điệp ngữ (“Đường”)', 'So sánh', 'Nói giảm nói tránh', 'Chơi chữ'],
+    answer: 0,
+    explain: 'Từ “Đường” được lặp lại nhiều lần ở đầu câu tạo nhịp điệu hào hùng, nhấn mạnh sự rộng mở của con đường cách mạng.'
+  },
+  {
+    id: 'r2', type: 'reading',
+    passage: '“Ta đi giữa ban ngày\nTrên đường cái, ung dung ta bước\nĐường ta rộng thênh thang tám thước\nĐường Bắc Sơn, Đình Cả, Thái Nguyên\nĐường qua Tây Bắc, đường lên Điện Biên\nĐường cách mạng, dài theo kháng chiến...”\n(Trích “Ta đi tới” – Tố Hữu)',
+    q: 'Cảm hứng chủ đạo của đoạn thơ trên là gì?',
+    options: ['Nỗi buồn chia ly', 'Niềm tự hào, phấn khởi trước chiến thắng và tương lai đất nước', 'Sự hoài niệm quá khứ xa xăm', 'Cảm giác cô đơn giữa núi rừng'],
+    answer: 1,
+    explain: 'Các hình ảnh “ung dung ta bước”, “rộng thênh thang” thể hiện niềm vui chiến thắng và khí thế lạc quan.'
+  },
+  {
+    id: 'r3', type: 'reading',
+    passage: '“Sống là cho đâu chỉ nhận riêng mình\nSống là sẻ chia, là lan tỏa những điều tử tế giữa cuộc đời. Một ánh mắt cảm thông, một lời động viên đúng lúc đôi khi lại có sức mạnh chữa lành lớn lao hơn bất kỳ món quà vật chất nào.”',
+    q: 'Phương thức biểu đạt chính của đoạn trích trên là gì?',
+    options: ['Miêu tả', 'Tự sự', 'Nghị luận', 'Thuyết minh'],
+    answer: 2,
+    explain: 'Đoạn văn nêu quan điểm, bàn luận về ý nghĩa của lối sống sẻ chia → Nghị luận.'
+  },
+  {
+    id: 'r4', type: 'reading',
+    passage: '“Sống là cho đâu chỉ nhận riêng mình\nSống là sẻ chia, là lan tỏa những điều tử tế giữa cuộc đời. Một ánh mắt cảm thông, một lời động viên đúng lúc đôi khi lại có sức mạnh chữa lành lớn lao hơn bất kỳ món quà vật chất nào.”',
+    q: 'Thông điệp chính tác giả muốn gửi gắm qua đoạn trích là gì?',
+    options: ['Vật chất quyết định tất cả', 'Sống biết yêu thương, sẻ chia mang lại giá trị tinh thần to lớn', 'Chỉ nên giúp đỡ khi có nhiều tiền', 'Không cần quan tâm đến người xung quanh'],
+    answer: 1,
+    explain: 'Tác giả khẳng định giá trị tinh thần của sự cảm thông và động viên còn lớn hơn món quà vật chất.'
+  },
+  {
+    id: 'r5', type: 'reading',
+    passage: '“Chiều nay (12/5), tại Hà Nội, Bộ Giáo dục và Đào tạo đã công bố hướng dẫn triển khai chương trình mới cho bậc trung học phổ thông nhằm tăng cường năng lực tự học và thực hành của học sinh.”',
+    q: 'Đoạn văn trên thuộc phong cách ngôn ngữ nào?',
+    options: ['Phong cách ngôn ngữ nghệ thuật', 'Phong cách ngôn ngữ báo chí', 'Phong cách ngôn ngữ sinh hoạt', 'Phong cách ngôn ngữ khoa học'],
+    answer: 1,
+    explain: 'Có mốc thời gian, địa điểm cụ thể, tính thông tin thời sự nhanh gọn → PCNN báo chí.'
+  },
+  {
+    id: 'r6', type: 'reading',
+    passage: '“Quê hương là chùm khế ngọt\nCho con trèo hái mỗi ngày\nQuê hương là đường đi học\nCon về rợp bướm vàng bay.”\n(Đỗ Trung Quân)',
+    q: 'Các hình ảnh “chùm khế ngọt”, “đường đi học”, “bướm vàng” gợi lên điều gì về quê hương?',
+    options: ['Sự xa hoa, tráng lệ', 'Sự giản dị, gần gũi, thân thương gắn liền với tuổi thơ', 'Sự khắc nghiệt của thiên nhiên', 'Sự hiện đại của đô thị'],
+    answer: 1,
+    explain: 'Tất cả đều là những hình ảnh bình dị, thân thuộc trong ký ức tuổi thơ mỗi người.'
+  },
+  {
+    id: 'r7', type: 'reading',
+    passage: '“Trí tuệ nhân tạo (AI) đang tạo ra bước chuyển mình lớn trong nhiều lĩnh vực như y tế, giáo dục và sản xuất. Tuy nhiên, việc lạm dụng AI cũng đặt ra thách thức về đạo đức, quyền riêng tư và nguy cơ suy giảm tư duy độc lập của con người.”',
+    q: 'Câu văn thứ hai trong đoạn trích đóng vai trò gì?',
+    options: ['Lặp lại ý câu thứ nhất', 'Bổ sung góc nhìn phản biện, nêu mặt trái và thách thức', 'Kết thúc bằng một câu hỏi tu từ', 'Đưa ra giải pháp kỹ thuật'],
+    answer: 1,
+    explain: 'Từ nối “Tuy nhiên” mở ra ý đối lập, chỉ ra các thách thức khi lạm dụng AI.'
+  },
+  {
+    id: 'r8', type: 'reading',
+    passage: '“Trí tuệ nhân tạo (AI) đang tạo ra bước chuyển mình lớn trong nhiều lĩnh vực như y tế, giáo dục và sản xuất. Tuy nhiên, việc lạm dụng AI cũng đặt ra thách thức về đạo đức, quyền riêng tư và nguy cơ suy giảm tư duy độc lập của con người.”',
+    q: 'Ý nào KHÔNG được đề cập trong đoạn trích?',
+    options: ['AI tác động đến y tế và giáo dục', 'Lạm dụng AI gây thách thức về quyền riêng tư', 'AI sẽ hoàn toàn thay thế loài người vào năm 2030', 'Nguy cơ suy giảm tư duy độc lập'],
+    answer: 2,
+    explain: 'Đoạn văn không hề đưa ra mốc năm 2030 hay khẳng định AI thay thế hoàn toàn loài người.'
+  },
+  {
+    id: 'r9', type: 'reading',
+    passage: '“Áo chàm đưa buổi phân ly\nCầm tay nhau biết nói gì hôm nay.”\n(Việt Bắc – Tố Hữu)',
+    q: 'Cụm từ “Áo chàm” trong câu thơ trên sử dụng biện pháp tu từ nào?',
+    options: ['So sánh', 'Hoán dụ', 'Nói quá', 'Nhân hóa'],
+    answer: 1,
+    explain: 'Lấy trang phục đặc trưng (áo chàm) để chỉ người dân Việt Bắc → biện pháp hoán dụ (dấu hiệu để chỉ sự vật).'
+  },
+  {
+    id: 'r10', type: 'reading',
+    passage: '“Người trồng cây thường ít khi được ăn quả do chính tay mình trồng, nhưng họ vẫn cần mẫn gieo hạt. Đó là bởi họ tin vào giá trị của tương lai và niềm vui khi thấy mầm xanh vươn lên.”',
+    q: 'Hình ảnh “gieo hạt” mang ý nghĩa ẩn dụ cho điều gì?',
+    options: ['Công việc nông nghiệp vất vả', 'Việc tạo dựng những giá trị tốt đẹp cho thế hệ sau', 'Sự lãng phí thời gian', 'Việc thu lợi nhuận tức thì'],
+    answer: 1,
+    explain: 'Gieo hạt dù chưa hưởng quả ngay ẩn dụ cho sự cống hiến âm thầm vì tương lai.'
+  },
+  {
+    id: 'r11', type: 'reading',
+    passage: '“Hạnh phúc không phải là đích đến cuối cùng, mà là cách ta trân trọng từng bước đi trên hành trình. Nếu chỉ mải mê chạy theo những mục tiêu lớn lao, ta sẽ dễ dàng bỏ lỡ vẻ đẹp bình yên của hiện tại.”',
+    q: 'Theo tác giả, điều gì khiến con người dễ bỏ lỡ vẻ đẹp hiện tại?',
+    options: ['Thiếu tiền bạc', 'Chỉ mải mê chạy theo những mục tiêu lớn lao', 'Không có kế hoạch học tập', 'Sống quá chậm rãi'],
+    answer: 1,
+    explain: 'Được nêu trực tiếp ở câu thứ hai: “Nếu chỉ mải mê chạy theo những mục tiêu lớn lao, ta sẽ dễ dàng bỏ lỡ vẻ đẹp bình yên của hiện tại.”'
+  },
+  {
+    id: 'r12', type: 'reading',
+    passage: '“Nước biển mênh mông không đong đầy tình mẹ\nMây trời lồng lộng không phủ kín công cha.”',
+    q: 'Hai câu thơ sử dụng biện pháp tu từ nào để ngợi ca công lao cha mẹ?',
+    options: ['Nói quá (phóng đại) và đối', 'Nói giảm nói tránh', 'Chơi chữ', 'Liệt kê'],
+    answer: 0,
+    explain: 'So sánh không đong đầy/không phủ kín với biển mênh mông, mây lồng lộng (nói quá) kết hợp phép đối nhịp nhàng.'
+  },
+  {
+    id: 'r13', type: 'reading',
+    passage: '“Đọc sách giúp mở rộng vốn từ, rèn luyện khả năng tập trung và nuôi dưỡng trí tưởng tượng. Mỗi trang sách mở ra một chân trời mới, nơi ta có thể đối thoại với những bộ óc vĩ đại của nhân loại.”',
+    q: 'Nội dung chính của đoạn văn trên là gì?',
+    options: ['Cách chọn sách hay', 'Những lợi ích to lớn của việc đọc sách', 'Lịch sử hình thành ngành xuất bản', 'So sánh sách giấy và sách điện tử'],
+    answer: 1,
+    explain: 'Đoạn văn tập trung nêu bật các tác dụng/lợi ích của việc đọc sách.'
+  }
+];
+
+// ==================== TRẠNG THÁI & LOCALSTORAGE ====================
+const STORAGE_KEY = 'hsa_van_progress_v1';
+let appState = loadState();
+
+function defaultState() {
+  return {
+    totalAnswered: 0,
+    totalCorrect: 0,
+    examsDone: 0,
+    streak: 1,
+    lastVisit: new Date().toDateString(),
+    byType: {
+      error: { answered: 0, correct: 0 },
+      fill: { answered: 0, correct: 0 },
+      lit: { answered: 0, correct: 0 },
+      reading: { answered: 0, correct: 0 }
+    },
+    mistakes: [] // [{ qId, wrongCount }]
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    // Update streak
+    const today = new Date().toDateString();
+    if (parsed.lastVisit !== today) {
+      const yesterday = new Date(Date.now() - 86400000).toDateString();
+      if (parsed.lastVisit === yesterday) parsed.streak = (parsed.streak || 1) + 1;
+      else parsed.streak = 1;
+      parsed.lastVisit = today;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+    }
+    return { ...defaultState(), ...parsed };
+  } catch {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  updateGlobalUI();
+}
+
+function recordAnswer(q, isCorrect) {
+  appState.totalAnswered++;
+  if (isCorrect) appState.totalCorrect++;
+  if (!appState.byType[q.type]) appState.byType[q.type] = { answered: 0, correct: 0 };
+  appState.byType[q.type].answered++;
+  if (isCorrect) {
+    appState.byType[q.type].correct++;
+  } else {
+    const existing = appState.mistakes.find(m => m.qId === q.id);
+    if (existing) existing.wrongCount++;
+    else appState.mistakes.push({ qId: q.id, wrongCount: 1 });
+  }
+  saveState();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.remove('hidden');
+  t.classList.add('flex');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
+    t.classList.add('hidden');
+    t.classList.remove('flex');
+  }, 2600);
+}
+
+// Modal helper
+let _modalCallback = null;
+function openModal(title, desc, cb) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-desc').textContent = desc;
+  _modalCallback = cb;
+  const m = document.getElementById('confirm-modal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+function closeModal() {
+  const m = document.getElementById('confirm-modal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+  _modalCallback = null;
+}
+document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+  if (_modalCallback) _modalCallback();
+  closeModal();
+});
+
+// ==================== ĐIỀU HƯỚNG TAB ====================
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+  document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.classList.remove('tab-active', 'text-navy-800');
+    if (btn.dataset.tab === tabId) btn.classList.add('tab-active');
+  });
+
+  if (tabId === 'overview') renderOverview();
+  if (tabId === 'theory') renderTheory();
+  if (tabId === 'mistakes') renderMistakes();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateGlobalUI() {
+  document.getElementById('streak-desktop').textContent = appState.streak;
+  document.getElementById('streak-mobile').textContent = appState.streak;
+
+  const mCount = appState.mistakes.length;
+  document.getElementById('sidebar-mistake-count').textContent = mCount;
+  const mBadge = document.getElementById('mobile-mistake-count');
+  mBadge.textContent = mCount;
+  if (mCount > 0) mBadge.classList.remove('hidden');
+  else mBadge.classList.add('hidden');
+
+  document.getElementById('stat-total-answered').textContent = appState.totalAnswered;
+  const acc = appState.totalAnswered > 0 ? Math.round((appState.totalCorrect / appState.totalAnswered) * 100) : 0;
+  document.getElementById('stat-accuracy').textContent = acc + '%';
+  document.getElementById('stat-exams-done').textContent = appState.examsDone;
+  document.getElementById('stat-mistakes-pending').textContent = mCount;
+}
+
+// ==================== TAB 1: TỔNG QUAN ====================
+function renderOverview() {
+  updateGlobalUI();
+  const container = document.getElementById('overview-category-bars');
+  const keys = ['error', 'fill', 'lit', 'reading'];
+  const colors = { error: 'bg-rose-500', fill: 'bg-blue-500', lit: 'bg-amber-500', reading: 'bg-emerald-500' };
+
+  container.innerHTML = keys.map(k => {
+    const stat = appState.byType[k] || { answered: 0, correct: 0 };
+    const pct = stat.answered > 0 ? Math.round((stat.correct / stat.answered) * 100) : 0;
+    return `
+      <div>
+        <div class="flex justify-between items-center text-sm mb-1.5">
+          <span class="font-semibold text-slate-700">${TYPE_LABELS[k]}</span>
+          <span class="text-xs font-bold text-slate-500">${stat.correct}/${stat.answered} đúng (${pct}%)</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div class="${colors[k]} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function resetAllProgress() {
+  openModal('Đặt lại dữ liệu?', 'Toàn bộ thống kê, lịch sử luyện tập và sổ tay lỗi sai sẽ được xóa về 0.', () => {
+    appState = defaultState();
+    saveState();
+    renderOverview();
+    renderMistakes();
+    showToast('Đã đặt lại dữ liệu học tập.');
+  });
+}
+
+// ==================== TAB 2: LÝ THUYẾT ====================
+let currentTheoryFilter = 'all';
+function setTheoryFilter(cat) {
+  currentTheoryFilter = cat;
+  document.querySelectorAll('.theory-filter-btn').forEach(btn => {
+    if (btn.dataset.filter === cat) {
+      btn.className = 'theory-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-navy-700 text-white transition';
+    } else {
+      btn.className = 'theory-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition';
+    }
+  });
+  renderTheory();
+}
+
+function renderTheory() {
+  const q = document.getElementById('theory-search').value.toLowerCase().trim();
+  const list = THEORY_DATA.filter(item => {
+    const matchCat = currentTheoryFilter === 'all' || item.category === currentTheoryFilter;
+    const matchSearch = !q || item.title.toLowerCase().includes(q) || item.content.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+
+  const container = document.getElementById('theory-list');
+  if (list.length === 0) {
+    container.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-400 text-sm">Không tìm thấy kiến thức phù hợp với từ khóa.</div>`;
+    return;
+  }
+
+  container.innerHTML = list.map((item, idx) => `
+    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+      <button onclick="toggleAccordion('acc-${item.id}')" class="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">${item.category}</span>
+          <h3 class="font-bold text-slate-900 text-base mt-0.5">${item.title}</h3>
+        </div>
+        <i id="icon-acc-${item.id}" class="fa-solid fa-chevron-down text-slate-400 transition-transform ${idx === 0 ? 'rotate-180' : ''}"></i>
+      </button>
+      <div id="acc-${item.id}" class="${idx === 0 ? '' : 'hidden'} px-5 pb-5 border-t border-slate-100 pt-4 space-y-3 text-sm text-slate-700 leading-relaxed">
+        <div class="whitespace-pre-line">${item.content}</div>
+        <div class="bg-blue-50 border border-blue-100 rounded-xl p-3.5 text-blue-900">
+          <b class="text-xs uppercase text-blue-700 block mb-1"><i class="fa-solid fa-quote-left mr-1"></i> Ví dụ minh họa</b>
+          ${item.example}
+        </div>
+        <div class="bg-amber-50 border border-amber-100 rounded-xl p-3.5 text-amber-900">
+          <b class="text-xs uppercase text-amber-700 block mb-1"><i class="fa-solid fa-bolt mr-1"></i> Mẹo làm bài nhanh</b>
+          ${item.tip}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleAccordion(id) {
+  const el = document.getElementById(id);
+  const icon = document.getElementById('icon-' + id);
+  el.classList.toggle('hidden');
+  icon.classList.toggle('rotate-180');
+}
+
+// ==================== TAB 3: LUYỆN TỪNG DẠNG ====================
+let selectedPracticeType = 'error';
+let selectedPracticeCount = 5;
+let practiceSession = { questions: [], index: 0, correct: 0, answered: false };
+
+function initPracticeCounts() {
+  ['error', 'fill', 'lit', 'reading'].forEach(t => {
+    const c = QUESTIONS_DB.filter(q => q.type === t).length;
+    document.getElementById('count-' + t).textContent = c + ' câu';
+  });
+  selectPracticeType('error');
+}
+
+function selectPracticeType(t) {
+  selectedPracticeType = t;
+  document.querySelectorAll('.practice-type-card').forEach(card => {
+    if (card.dataset.ptype === t) {
+      card.classList.add('border-navy-600', 'bg-navy-50/40');
+      card.classList.remove('border-slate-200');
+    } else {
+      card.classList.remove('border-navy-600', 'bg-navy-50/40');
+      card.classList.add('border-slate-200');
+    }
+  });
+}
+
+function setPracticeCount(n) {
+  selectedPracticeCount = n;
+  document.querySelectorAll('.pcount-btn').forEach(btn => {
+    if (Number(btn.dataset.pcount) === n) {
+      btn.className = 'pcount-btn px-4 py-1.5 rounded-lg text-sm font-bold bg-navy-700 text-white';
+    } else {
+      btn.className = 'pcount-btn px-4 py-1.5 rounded-lg text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200';
+    }
+  });
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startPractice() {
+  const pool = shuffle(QUESTIONS_DB.filter(q => q.type === selectedPracticeType));
+  const chosen = pool.slice(0, Math.min(selectedPracticeCount, pool.length));
+  practiceSession = { questions: chosen, index: 0, correct: 0, answered: false };
+
+  document.getElementById('practice-setup').classList.add('hidden');
+  document.getElementById('practice-summary').classList.add('hidden');
+  document.getElementById('practice-active').classList.remove('hidden');
+  document.getElementById('practice-type-badge').textContent = TYPE_LABELS[selectedPracticeType];
+  renderPracticeQuestion();
+}
+
+function renderPracticeQuestion() {
+  const { questions, index } = practiceSession;
+  const q = questions[index];
+  practiceSession.answered = false;
+
+  document.getElementById('practice-progress-text').textContent = `Câu ${index + 1}/${questions.length}`;
+  document.getElementById('practice-progress-bar').style.width = `${((index + 1) / questions.length) * 100}%`;
+  document.getElementById('practice-next-btn').classList.add('hidden');
+
+  const passageHTML = q.passage ? `<div class="passage-box p-4 rounded-xl text-sm text-slate-700 italic whitespace-pre-line mb-4 leading-relaxed">${q.passage}</div>` : '';
+  const letters = ['A', 'B', 'C', 'D'];
+
+  document.getElementById('practice-question-container').innerHTML = `
+    ${passageHTML}
+    <div class="text-base md:text-lg font-semibold text-slate-900 leading-relaxed whitespace-pre-line">${q.q}</div>
+    <div class="grid grid-cols-1 gap-3 pt-2" id="practice-options">
+      ${q.options.map((opt, i) => `
+        <button onclick="answerPractice(${i})" id="p-opt-${i}" class="text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-navy-500 hover:bg-navy-50/40 transition flex items-start gap-3 text-sm md:text-base font-medium text-slate-800">
+          <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[i]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('')}
+    </div>
+    <div id="practice-explain" class="hidden rounded-2xl p-4 text-sm leading-relaxed"></div>
+  `;
+}
+
+function answerPractice(choiceIdx) {
+  if (practiceSession.answered) return;
+  practiceSession.answered = true;
+  const q = practiceSession.questions[practiceSession.index];
+  const isCorrect = choiceIdx === q.answer;
+  if (isCorrect) practiceSession.correct++;
+
+  recordAnswer(q, isCorrect);
+
+  q.options.forEach((_, i) => {
+    const btn = document.getElementById('p-opt-' + i);
+    btn.disabled = true;
+    btn.classList.remove('hover:border-navy-500', 'hover:bg-navy-50/40');
+    if (i === q.answer) {
+      btn.classList.remove('border-slate-200');
+      btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+    } else if (i === choiceIdx && !isCorrect) {
+      btn.classList.remove('border-slate-200');
+      btn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+    }
+  });
+
+  const exp = document.getElementById('practice-explain');
+  exp.classList.remove('hidden');
+  exp.className = `rounded-2xl p-4 text-sm leading-relaxed border ${isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}`;
+  exp.innerHTML = `
+    <div class="font-bold mb-1 flex items-center gap-2">
+      <i class="fa-solid ${isCorrect ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-rose-600'}"></i>
+      ${isCorrect ? 'Chính xác! Làm tốt lắm.' : 'Chưa đúng rồi! Câu này đã được lưu vào mục Chữa lỗi.'}
+    </div>
+    <div><b>Giải thích:</b> ${q.explain}</div>
+  `;
+
+  const nextBtn = document.getElementById('practice-next-btn');
+  nextBtn.classList.remove('hidden');
+  nextBtn.innerHTML = practiceSession.index + 1 === practiceSession.questions.length
+    ? 'Xem kết quả <i class="fa-solid fa-flag-checkered"></i>'
+    : 'Câu tiếp theo <i class="fa-solid fa-arrow-right"></i>';
+}
+
+function nextPracticeQuestion() {
+  if (practiceSession.index + 1 < practiceSession.questions.length) {
+    practiceSession.index++;
+    renderPracticeQuestion();
+  } else {
+    document.getElementById('practice-active').classList.add('hidden');
+    document.getElementById('practice-summary').classList.remove('hidden');
+    document.getElementById('practice-score-text').textContent = `${practiceSession.correct}/${practiceSession.questions.length}`;
+  }
+}
+
+function exitPractice() {
+  document.getElementById('practice-active').classList.add('hidden');
+  document.getElementById('practice-summary').classList.add('hidden');
+  document.getElementById('practice-setup').classList.remove('hidden');
+}
+
+// ==================== TAB 4: CHỮA LỖI ====================
+function renderMistakes() {
+  const filter = document.getElementById('mistake-filter').value;
+  const list = appState.mistakes
+    .map(m => ({ ...m, q: QUESTIONS_DB.find(item => item.id === m.qId) }))
+    .filter(m => m.q && (filter === 'all' || m.q.type === filter));
+
+  // Weakest area calculation
+  const counts = {};
+  appState.mistakes.forEach(m => {
+    const q = QUESTIONS_DB.find(i => i.id === m.qId);
+    if (q) counts[q.type] = (counts[q.type] || 0) + 1;
+  });
+  const weakCard = document.getElementById('weakest-area-card');
+  const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  if (entries.length > 0) {
+    weakCard.classList.remove('hidden');
+    document.getElementById('weakest-area-text').textContent = `Bạn đang có nhiều câu sai nhất ở dạng "${TYPE_LABELS[entries[0][0]]}" (${entries[0][1]} câu). Hãy ưu tiên ôn lại lý thuyết và làm lại các câu này nhé!`;
+  } else {
+    weakCard.classList.add('hidden');
+  }
+
+  const container = document.getElementById('mistakes-list');
+  if (list.length === 0) {
+    container.innerHTML = `
+      <div class="bg-white p-10 rounded-3xl border border-slate-200 text-center space-y-2">
+        <i class="fa-solid fa-circle-check text-4xl text-emerald-500"></i>
+        <h3 class="font-bold text-slate-900">Không có lỗi sai nào cần ôn!</h3>
+        <p class="text-sm text-slate-500">Hãy tiếp tục luyện tập hoặc thi thử để kiểm tra năng lực.</p>
+      </div>
+    `;
+    return;
+  }
+
+  const letters = ['A', 'B', 'C', 'D'];
+  container.innerHTML = list.map(m => {
+    const q = m.q;
+    return `
+      <div class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4" id="mcard-${q.id}">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold bg-rose-50 text-rose-700 px-3 py-1 rounded-full">${TYPE_LABELS[q.type]}</span>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-semibold text-slate-400">Sai ${m.wrongCount} lần</span>
+            <button onclick="resolveMistake('${q.id}')" class="text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-1 rounded-lg transition">
+              <i class="fa-solid fa-check mr-1"></i> Đánh dấu đã khắc phục
+            </button>
+          </div>
+        </div>
+        ${q.passage ? `<div class="passage-box p-3 rounded-xl text-xs text-slate-600 italic whitespace-pre-line">${q.passage}</div>` : ''}
+        <div class="font-semibold text-slate-900 text-sm md:text-base whitespace-pre-line">${q.q}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${q.options.map((opt, i) => `
+            <button onclick="retryMistake('${q.id}', ${i})" id="mopt-${q.id}-${i}" class="text-left p-3 rounded-xl border border-slate-200 hover:border-navy-500 text-sm transition flex items-start gap-2.5">
+              <span class="font-bold text-slate-500">${letters[i]}.</span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div id="mexp-${q.id}" class="hidden rounded-xl p-3.5 text-xs md:text-sm"></div>
+      </div>
+    `;
+  }).join('');
+}
+
+function retryMistake(qId, choiceIdx) {
+  const q = QUESTIONS_DB.find(i => i.id === qId);
+  if (!q) return;
+  const isCorrect = choiceIdx === q.answer;
+  const exp = document.getElementById('mexp-' + qId);
+  exp.classList.remove('hidden');
+
+  q.options.forEach((_, i) => {
+    const b = document.getElementById(`mopt-${qId}-${i}`);
+    b.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+    if (i === q.answer && isCorrect) b.classList.add('border-emerald-500', 'bg-emerald-50');
+    if (i === choiceIdx && !isCorrect) b.classList.add('border-rose-500', 'bg-rose-50');
+  });
+
+  if (isCorrect) {
+    exp.className = 'rounded-xl p-3.5 text-xs md:text-sm bg-emerald-50 border border-emerald-200 text-emerald-900';
+    exp.innerHTML = `<b><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Chính xác!</b> ${q.explain} <br><button onclick="resolveMistake('${qId}')" class="mt-2 font-bold underline text-emerald-700">Xóa khỏi sổ tay lỗi sai</button>`;
+  } else {
+    exp.className = 'rounded-xl p-3.5 text-xs md:text-sm bg-rose-50 border border-rose-200 text-rose-900';
+    exp.innerHTML = `<b><i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i> Vẫn chưa đúng, thử lại nhé!</b>`;
+  }
+}
+
+function resolveMistake(qId) {
+  appState.mistakes = appState.mistakes.filter(m => m.qId !== qId);
+  saveState();
+  renderMistakes();
+  showToast('Đã đánh dấu khắc phục lỗi sai!');
+}
+
+// ==================== TAB 5: THI THỬ HSA ====================
+let examConfig = { count: 50, minutes: 60 };
+let examState = { questions: [], answers: {}, flags: {}, currentIdx: 0, secondsLeft: 3600, timerId: null, startTime: 0 };
+
+function selectExamMode(count, minutes) {
+  examConfig = { count, minutes };
+  document.querySelectorAll('.emode-card').forEach(c => {
+    if (Number(c.dataset.emode) === count) {
+      c.className = 'emode-card p-5 rounded-2xl border-2 border-navy-600 bg-navy-50 text-left transition';
+    } else {
+      c.className = 'emode-card p-5 rounded-2xl border-2 border-slate-200 bg-white text-left transition hover:border-navy-400';
+    }
+  });
+}
+
+function startExam() {
+  const pool = shuffle(QUESTIONS_DB);
+  const chosen = pool.slice(0, Math.min(examConfig.count, pool.length));
+  examState = {
+    questions: chosen,
+    answers: {},
+    flags: {},
+    currentIdx: 0,
+    secondsLeft: examConfig.minutes * 60,
+    timerId: null,
+    startTime: Date.now()
+  };
+
+  document.getElementById('exam-setup').classList.add('hidden');
+  document.getElementById('exam-result').classList.add('hidden');
+  document.getElementById('exam-active').classList.remove('hidden');
+  document.getElementById('exam-title-badge').textContent = `Đề ${chosen.length} câu (${examConfig.minutes} phút)`;
+
+  renderExamQuestion();
+  renderExamNavigator();
+  updateExamTimerDisplay();
+
+  clearInterval(examState.timerId);
+  examState.timerId = setInterval(() => {
+    examState.secondsLeft--;
+    updateExamTimerDisplay();
+    if (examState.secondsLeft <= 0) {
+      clearInterval(examState.timerId);
+      submitExam();
+    }
+  }, 1000);
+}
+
+function updateExamTimerDisplay() {
+  const m = Math.floor(examState.secondsLeft / 60);
+  const s = examState.secondsLeft % 60;
+  document.getElementById('exam-timer').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  const answered = Object.keys(examState.answers).length;
+  document.getElementById('exam-answered-count').textContent = `${answered}/${examState.questions.length}`;
+}
+
+function renderExamQuestion() {
+  const idx = examState.currentIdx;
+  const q = examState.questions[idx];
+  const letters = ['A', 'B', 'C', 'D'];
+  const selected = examState.answers[idx];
+  const flagged = !!examState.flags[idx];
+
+  document.getElementById('exam-flag-btn').innerHTML = flagged
+    ? `<i class="fa-solid fa-flag text-amber-500"></i> <span>Bỏ cờ</span>`
+    : `<i class="fa-regular fa-flag"></i> <span>Gắn cờ</span>`;
+
+  document.getElementById('exam-prev-btn').disabled = idx === 0;
+  document.getElementById('exam-prev-btn').classList.toggle('opacity-40', idx === 0);
+
+  const passageHTML = q.passage ? `<div class="passage-box p-4 rounded-xl text-sm text-slate-700 italic whitespace-pre-line mb-3 leading-relaxed">${q.passage}</div>` : '';
+
+  document.getElementById('exam-question-card').innerHTML = `
+    <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+      <span class="font-extrabold text-navy-800">Câu ${idx + 1} / ${examState.questions.length}</span>
+      <span class="text-xs font-semibold bg-slate-100 text-slate-600 px-3 py-1 rounded-full">${TYPE_LABELS[q.type]}</span>
+    </div>
+    ${passageHTML}
+    <div class="text-base md:text-lg font-semibold text-slate-900 leading-relaxed whitespace-pre-line">${q.q}</div>
+    <div class="grid grid-cols-1 gap-3 pt-1">
+      ${q.options.map((opt, i) => `
+        <button onclick="selectExamOption(${i})" class="text-left p-4 rounded-2xl border-2 transition flex items-start gap-3 text-sm md:text-base font-medium ${selected === i ? 'border-navy-600 bg-navy-50 text-navy-900' : 'border-slate-200 hover:border-navy-300 text-slate-800'}">
+          <span class="w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 ${selected === i ? 'bg-navy-700 text-white' : 'bg-slate-100 text-slate-600'}">${letters[i]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('')}
+    </div>
+  `;
+}
+
+function selectExamOption(optIdx) {
+  examState.answers[examState.currentIdx] = optIdx;
+  renderExamQuestion();
+  renderExamNavigator();
+  updateExamTimerDisplay();
+}
+
+function toggleFlagExamQ() {
+  examState.flags[examState.currentIdx] = !examState.flags[examState.currentIdx];
+  renderExamQuestion();
+  renderExamNavigator();
+}
+
+function prevExamQ() {
+  if (examState.currentIdx > 0) {
+    examState.currentIdx--;
+    renderExamQuestion();
+    renderExamNavigator();
+  }
+}
+
+function nextExamQ() {
+  if (examState.currentIdx + 1 < examState.questions.length) {
+    examState.currentIdx++;
+    renderExamQuestion();
+    renderExamNavigator();
+  }
+}
+
+function jumpExamQ(i) {
+  examState.currentIdx = i;
+  renderExamQuestion();
+  renderExamNavigator();
+}
+
+function renderExamNavigator() {
+  const nav = document.getElementById('exam-navigator');
+  nav.innerHTML = examState.questions.map((_, i) => {
+    const isCurrent = i === examState.currentIdx;
+    const isFlag = !!examState.flags[i];
+    const isAns = examState.answers[i] !== undefined;
+    let cls = 'bg-slate-100 text-slate-600 border border-slate-200';
+    if (isFlag) cls = 'bg-amber-400 text-amber-950 font-bold border border-amber-500';
+    else if (isAns) cls = 'bg-navy-600 text-white font-bold border border-navy-700';
+    if (isCurrent) cls += ' ring-2 ring-indigo-400 ring-offset-1';
+    return `<button onclick="jumpExamQ(${i})" class="h-9 rounded-lg text-xs transition ${cls}">${i + 1}</button>`;
+  }).join('');
+}
+
+function confirmSubmitExam() {
+  const unanswered = examState.questions.length - Object.keys(examState.answers).length;
+  const msg = unanswered > 0
+    ? `Bạn vẫn còn ${unanswered} câu chưa trả lời. Bạn có chắc chắn muốn nộp bài ngay?`
+    : 'Bạn đã trả lời tất cả câu hỏi. Nhấn Đồng ý để xem kết quả!';
+  openModal('Xác nhận nộp bài thi?', msg, submitExam);
+}
+
+function submitExam() {
+  clearInterval(examState.timerId);
+  const elapsedSec = Math.floor((Date.now() - examState.startTime) / 1000);
+  const m = Math.floor(elapsedSec / 60);
+  const s = elapsedSec % 60;
+
+  let correct = 0, wrong = 0, skip = 0;
+  const catStats = { error: [0,0], fill: [0,0], lit: [0,0], reading: [0,0] };
+
+  examState.questions.forEach((q, i) => {
+    catStats[q.type][1]++;
+    const ans = examState.answers[i];
+    if (ans === undefined) {
+      skip++;
+    } else if (ans === q.answer) {
+      correct++;
+      catStats[q.type][0]++;
+      recordAnswer(q, true);
+    } else {
+      wrong++;
+      recordAnswer(q, false);
+    }
+  });
+
+  appState.examsDone++;
+  saveState();
+
+  const score50 = ((correct / examState.questions.length) * 50).toFixed(1).replace(/\.0$/, '');
+  document.getElementById('res-score').textContent = score50;
+  document.getElementById('res-correct').textContent = correct;
+  document.getElementById('res-wrong').textContent = wrong;
+  document.getElementById('res-skip').textContent = skip;
+  document.getElementById('res-time').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+
+  document.getElementById('res-category-analysis').innerHTML = Object.keys(catStats).map(k => {
+    const [c, tot] = catStats[k];
+    const pct = tot > 0 ? Math.round((c / tot) * 100) : 0;
+    return `
+      <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+        <div class="flex justify-between text-sm font-bold text-slate-800 mb-1">
+          <span>${TYPE_LABELS[k]}</span>
+          <span>${c}/${tot}</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div class="bg-navy-600 h-full" style="width:${pct}%"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const letters = ['A', 'B', 'C', 'D'];
+  document.getElementById('res-review-list').innerHTML = examState.questions.map((q, i) => {
+    const ans = examState.answers[i];
+    const isRight = ans === q.answer;
+    const isSkip = ans === undefined;
+    const badge = isSkip
+      ? '<span class="text-xs font-bold bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full">Bỏ qua</span>'
+      : isRight
+      ? '<span class="text-xs font-bold bg-emerald-100 text-emerald-700 px-2.5 py-0.5 rounded-full">Đúng</span>'
+      : '<span class="text-xs font-bold bg-rose-100 text-rose-700 px-2.5 py-0.5 rounded-full">Sai</span>';
+    return `
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-2.5 text-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-slate-900">Câu ${i + 1} • ${TYPE_LABELS[q.type]}</span>
+          ${badge}
+        </div>
+        <div class="font-medium text-slate-800 whitespace-pre-line">${q.q}</div>
+        <div class="text-xs space-y-1">
+          <div>Bạn chọn: <b class="${isRight ? 'text-emerald-700' : 'text-rose-700'}">${isSkip ? 'Chưa chọn' : letters[ans] + '. ' + q.options[ans]}</b></div>
+          <div>Đáp án đúng: <b class="text-emerald-700">${letters[q.answer]}. ${q.options[q.answer]}</b></div>
+        </div>
+        <div class="bg-slate-50 p-3 rounded-xl text-xs text-slate-600 border border-slate-100"><b>Giải thích:</b> ${q.explain}</div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('exam-active').classList.add('hidden');
+  document.getElementById('exam-result').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetExamToSetup() {
+  document.getElementById('exam-result').classList.add('hidden');
+  document.getElementById('exam-setup').classList.remove('hidden');
+}
+
+// ==================== KHỞI TẠO ====================
+window.addEventListener('DOMContentLoaded', () => {
+  initPracticeCounts();
+  switchTab('overview');
+  renderTheory();
+});
+</script>
+</body>
+</html>
